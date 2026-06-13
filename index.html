@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <title>Orbit Jobs — Fresh Remote Tech Roles</title>
+  <style>
+    :root {
+      --bg: #080b12;
+      --panel: rgba(18, 23, 35, .72);
+      --panel-solid: #121723;
+      --line: rgba(255,255,255,.09);
+      --ink: #f6f7fb;
+      --muted: #929bad;
+      --lime: #c8ff64;
+      --cyan: #62e7ff;
+      --violet: #a68cff;
+      --coral: #ff7d6e;
+      --shadow: 0 30px 90px rgba(0,0,0,.38);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(98,231,255,.09), transparent 28rem),
+        radial-gradient(circle at 92% 8%, rgba(166,140,255,.11), transparent 30rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: .24;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .aurora {
+      position: fixed;
+      z-index: -1;
+      width: 35vw;
+      height: 35vw;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .11;
+      animation: drift 16s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .aurora.one { top: 12%; left: -12%; background: var(--cyan); }
+    .aurora.two { right: -10%; bottom: 0; background: var(--violet); animation-delay: -8s; }
+
+    @keyframes drift {
+      to { transform: translate(10vw, 8vh) scale(1.18); }
+    }
+
+    .shell { width: min(1240px, calc(100% - 32px)); margin: auto; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: -.03em; }
+    .brand-mark {
+      position: relative;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(200,255,100,.4);
+      border-radius: 50%;
+      color: var(--lime);
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 48px;
+      height: 18px;
+      border: 1px solid rgba(98,231,255,.55);
+      border-radius: 50%;
+      transform: rotate(-28deg);
+    }
+
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      color: #dce2ec;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: rgba(255,255,255,.035);
+      font-size: .76rem;
+      font-weight: 800;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 0 rgba(200,255,100,.5);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent; } }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 56px;
+      align-items: end;
+      padding: 72px 0 58px;
+    }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--lime);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+    h1 {
+      max-width: 850px;
+      margin: 18px 0 22px;
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      line-height: .86;
+      letter-spacing: -.075em;
+    }
+    h1 span {
+      color: transparent;
+      background: linear-gradient(100deg, var(--cyan), var(--lime));
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .intro { max-width: 680px; margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+    .radar-card {
+      position: relative;
+      min-height: 280px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.015));
+      box-shadow: var(--shadow);
+    }
+    .radar {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(98,231,255,.22);
+      border-radius: 50%;
+      transform: translate(-50%,-50%);
+      background:
+        radial-gradient(circle, transparent 19%, rgba(98,231,255,.12) 20%, transparent 21%, transparent 39%, rgba(98,231,255,.1) 40%, transparent 41%, transparent 59%, rgba(98,231,255,.08) 60%, transparent 61%),
+        linear-gradient(90deg, transparent 49.7%, rgba(98,231,255,.13) 50%, transparent 50.3%),
+        linear-gradient(transparent 49.7%, rgba(98,231,255,.13) 50%, transparent 50.3%);
+    }
+    .sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0 81%, rgba(200,255,100,.3) 96%, transparent);
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .blip { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+    .blip.a { top: 25%; left: 60%; }
+    .blip.b { top: 61%; left: 30%; animation: blink 2.2s infinite; }
+    .blip.c { top: 73%; left: 68%; animation: blink 1.7s infinite; }
+    @keyframes blink { 50% { opacity: .2; } }
+    .radar-stat {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      left: 20px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(230px, 1.6fr) repeat(3, minmax(145px, .7fr)) auto;
+      gap: 9px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(12,16,25,.84);
+      box-shadow: 0 18px 55px rgba(0,0,0,.3);
+      backdrop-filter: blur(20px);
+    }
+    .field {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      height: 48px;
+      padding: 0 14px;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,.075);
+      border-radius: 11px;
+      background: rgba(255,255,255,.035);
+    }
+    .field input, .field select {
+      width: 100%;
+      min-width: 0;
+      color: var(--ink);
+      border: 0;
+      outline: 0;
+      background: transparent;
+    }
+    .field select { cursor: pointer; }
+    option { color: #111; }
+    .refresh {
+      width: 48px;
+      height: 48px;
+      color: var(--ink);
+      border: 0;
+      border-radius: 11px;
+      background: var(--lime);
+      cursor: pointer;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+    .refresh.loading { animation: spin 1s linear infinite; }
+
+    .context {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 30px 2px 18px;
+    }
+    .result-title { font-size: 1.28rem; font-weight: 900; letter-spacing: -.03em; }
+    .result-title span { color: var(--lime); }
+    .source-health { display: flex; flex-wrap: wrap; gap: 7px; }
+    .source-chip {
+      padding: 6px 9px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      font-size: .68rem;
+      font-weight: 800;
+    }
+    .source-chip.ok::before { content: "●"; margin-right: 5px; color: var(--lime); }
+    .source-chip.fail::before { content: "●"; margin-right: 5px; color: var(--coral); }
+
+    .notice {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      color: #cbd2de;
+      border: 1px solid rgba(98,231,255,.2);
+      border-radius: 12px;
+      background: rgba(98,231,255,.055);
+      font-size: .84rem;
+    }
+    .notice.show { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-bottom: 70px;
+    }
+    .job {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 16px;
+      min-height: 300px;
+      padding: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--panel);
+      box-shadow: 0 15px 38px rgba(0,0,0,.14);
+      backdrop-filter: blur(12px);
+      transition: transform .25s, border-color .25s, background .25s;
+      animation: rise .55s both;
+      animation-delay: calc(min(var(--i), 12) * 35ms);
+    }
+    .job::after {
+      content: "";
+      position: absolute;
+      top: -70px;
+      right: -70px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--glow, var(--cyan));
+      filter: blur(60px);
+      opacity: .08;
+    }
+    .job:hover { transform: translateY(-4px); border-color: rgba(200,255,100,.24); background: rgba(21,27,40,.9); }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .job-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .company { display: flex; min-width: 0; align-items: center; gap: 11px; }
+    .logo {
+      display: grid;
+      flex: 0 0 auto;
+      width: 43px;
+      height: 43px;
+      overflow: hidden;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--lime);
+      background: rgba(255,255,255,.05);
+      font-weight: 900;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; background: white; }
+    .company-name { overflow: hidden; font-size: .82rem; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+    .source { color: var(--muted); font-size: .68rem; }
+    .save {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.05rem;
+    }
+    .save.active { color: #111; border-color: var(--lime); background: var(--lime); }
+    .job h2 { margin: 0; font-size: 1.42rem; line-height: 1.15; letter-spacing: -.035em; }
+    .meta { display: flex; flex-wrap: wrap; align-content: start; gap: 7px; }
+    .tag {
+      padding: 6px 9px;
+      color: #bfc6d2;
+      border: 1px solid rgba(255,255,255,.075);
+      border-radius: 7px;
+      background: rgba(255,255,255,.035);
+      font-size: .69rem;
+      font-weight: 750;
+    }
+    .tag.fresh { color: var(--lime); border-color: rgba(200,255,100,.2); background: rgba(200,255,100,.06); }
+    .excerpt {
+      display: -webkit-box;
+      margin: 0;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: .82rem;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .job-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
+    .salary { color: #dce2ec; font-size: .78rem; font-weight: 800; }
+    .apply {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      color: #10130c;
+      border-radius: 9px;
+      background: var(--lime);
+      font-size: .76rem;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .apply:hover { transform: translateY(-2px); box-shadow: 0 9px 24px rgba(200,255,100,.15); }
+
+    .skeleton { min-height: 300px; border-radius: 19px; background: linear-gradient(90deg, rgba(255,255,255,.03), rgba(255,255,255,.08), rgba(255,255,255,.03)); background-size: 220% 100%; animation: shimmer 1.2s infinite linear; }
+    @keyframes shimmer { to { background-position: -220% 0; } }
+    .empty-state { grid-column: 1/-1; padding: 70px 20px; color: var(--muted); text-align: center; border: 1px dashed var(--line); border-radius: 20px; }
+    .load-more { display: none; margin: -40px auto 80px; padding: 12px 20px; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; background: var(--panel-solid); cursor: pointer; font-weight: 850; }
+    .load-more.show { display: block; }
+
+    footer { padding: 0 0 34px; color: var(--muted); text-align: center; font-size: .72rem; }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding-top: 45px; }
+      .radar-card { display: none; }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .toolbar .search { grid-column: 1/-1; }
+      .refresh { width: 100%; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 20px, 1240px); }
+      .hero { padding-bottom: 40px; }
+      h1 { font-size: 4rem; }
+      .grid { grid-template-columns: 1fr; }
+      .toolbar { position: static; grid-template-columns: 1fr; }
+      .toolbar .search { grid-column: auto; }
+      .job { min-height: 280px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora one"></div>
+  <div class="aurora two"></div>
+
+  <div class="shell">
+    <nav>
+      <div class="brand"><span class="brand-mark">O</span> Orbit Jobs</div>
+      <div class="live-pill"><span class="live-dot"></span><span id="liveText">Connecting to live feeds</span></div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="kicker">Remote tech opportunities</div>
+        <h1>Fresh roles.<br><span>Zero borders.</span></h1>
+        <p class="intro">
+          Live remote jobs in AI, machine learning, software, data, cloud,
+          cybersecurity, product, and computer science — gathered from public global feeds.
+        </p>
+      </div>
+      <div class="radar-card" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <i class="blip a"></i><i class="blip b"></i><i class="blip c"></i>
+        </div>
+        <div class="radar-stat"><span>Scanning worldwide</span><span id="radarCount">0 signals</span></div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Job filters">
+      <label class="field search">⌕&nbsp;&nbsp;<input id="search" type="search" placeholder="Search role, skill, or company"></label>
+      <label class="field">
+        <select id="discipline" aria-label="Discipline">
+          <option value="all">All tech fields</option>
+          <option value="ai">AI &amp; ML</option>
+          <option value="software">Software engineering</option>
+          <option value="data">Data &amp; analytics</option>
+          <option value="cloud">Cloud &amp; DevOps</option>
+          <option value="security">Cybersecurity</option>
+          <option value="product">Product &amp; design</option>
+          <option value="qa">QA &amp; testing</option>
+        </select>
+      </label>
+      <label class="field">
+        <select id="window" aria-label="Freshness">
+          <option value="fresh50">Fresh 50 · today first</option>
+          <option value="24">Strict global today · 24h</option>
+          <option value="local">My calendar date</option>
+          <option value="72">Last 3 days</option>
+          <option value="168">Last 7 days</option>
+        </select>
+      </label>
+      <label class="field">
+        <select id="location" aria-label="Location">
+          <option value="all">Everywhere</option>
+          <option value="worldwide">Worldwide only</option>
+          <option value="americas">Americas</option>
+          <option value="europe">Europe</option>
+          <option value="asia">Asia-Pacific</option>
+        </select>
+      </label>
+      <button class="refresh" id="refresh" type="button" title="Refresh live feeds" aria-label="Refresh live feeds">↻</button>
+    </section>
+
+    <section class="context">
+      <div class="result-title" id="resultTitle">Scanning fresh job feeds…</div>
+      <div class="source-health" id="sourceHealth"></div>
+    </section>
+    <div class="notice" id="notice"></div>
+    <main class="grid" id="grid" aria-live="polite"></main>
+    <button class="load-more" id="loadMore" type="button">Show more jobs</button>
+    <footer>
+      Listings come from third-party public feeds. Verify role details and employer identity before applying.
+      “Global today” means the previous 24 hours. Fresh 50 fills remaining slots with the newest verified roles
+      from the last seven days; exact timestamps remain visible on every card.
+    </footer>
+  </div>
+
+  <script>
+    const SOURCES = [
+      {
+        name: "Jobicy",
+        urls: ["https://jobicy.com/api/v2/remote-jobs?count=50"],
+        parse: data => (data.jobs || []).map(x => ({
+          id: `jobicy-${x.id}`, source: "Jobicy", title: x.jobTitle, company: x.companyName,
+          logo: x.companyLogo, location: x.jobGeo || "Remote", type: (x.jobType || []).join(", "),
+          category: (x.jobIndustry || []).join(" "), description: x.jobExcerpt || strip(x.jobDescription),
+          date: x.pubDate, url: x.url, min: x.salaryMin, max: x.salaryMax,
+          currency: x.salaryCurrency, period: x.salaryPeriod
+        }))
+      },
+      {
+        name: "Himalayas",
+        urls: [0,20,40,60,80].map(offset => `https://himalayas.app/jobs/api?limit=20&offset=${offset}`),
+        parse: data => (data.jobs || []).map(x => ({
+          id: `himalayas-${x.guid}`, source: "Himalayas", title: x.title, company: x.companyName,
+          logo: x.companyLogo, location: (x.locationRestrictions || []).join(", ") || "Worldwide",
+          type: x.employmentType, category: [...(x.categories || []), ...(x.parentCategories || [])].join(" "),
+          description: x.excerpt || strip(x.description), date: new Date(x.pubDate * 1000).toISOString(),
+          url: x.applicationLink, min: x.minSalary, max: x.maxSalary, currency: x.currency, period: x.salaryPeriod
+        }))
+      },
+      {
+        name: "RemoteJobs.org",
+        urls: ["https://remotejobs.org/api/v1/jobs?limit=100"],
+        parse: data => (data.data || []).map(x => ({
+          id: `rjo-${x.id}`, source: "RemoteJobs.org", title: x.title, company: x.company?.name,
+          logo: x.company?.logo_url, location: x.location || "Remote", type: x.type,
+          category: x.category?.name || "", description: strip(x.description), date: x.posted_at,
+          url: x.apply_url || x.url, min: x.salary_min, max: x.salary_max, currency: "USD", period: "year"
+        }))
+      },
+      {
+        name: "Remote OK",
+        urls: ["https://remoteok.com/api"],
+        parse: data => (Array.isArray(data) ? data.slice(1) : []).map(x => ({
+          id: `remoteok-${x.id}`, source: "Remote OK", title: x.position, company: x.company,
+          logo: x.company_logo, location: x.location || "Worldwide", type: "Remote",
+          category: (x.tags || []).join(" "), description: strip(x.description), date: x.date,
+          url: x.apply_url || x.url, min: x.salary_min, max: x.salary_max, currency: "USD", period: "year"
+        }))
+      },
+      {
+        name: "Arbeitnow",
+        urls: ["https://www.arbeitnow.com/api/job-board-api"],
+        parse: data => (data.data || []).filter(x => x.remote).map(x => ({
+          id: `arbeit-${x.slug}`, source: "Arbeitnow", title: x.title, company: x.company_name,
+          logo: "", location: x.location || "Remote", type: (x.job_types || []).join(", ") || "Remote",
+          category: (x.tags || []).join(" "), description: strip(x.description),
+          date: new Date(x.created_at * 1000).toISOString(), url: x.url
+        }))
+      },
+      {
+        name: "Remotive",
+        urls: ["https://remotive.com/api/remote-jobs?limit=100"],
+        parse: data => (data.jobs || []).map(x => ({
+          id: `remotive-${x.id}`, source: "Remotive", title: x.title, company: x.company_name,
+          logo: x.company_logo, location: x.candidate_required_location || "Worldwide", type: x.job_type,
+          category: x.category, description: strip(x.description), date: x.publication_date, url: x.url,
+          min: x.salary || null
+        }))
+      }
+    ];
+
+    const TECH = /engineer|developer|software|data|machine|artificial|\bai\b|\bml\b|computer|cloud|security|devops|product|technical|technology|\bqa\b|frontend|front-end|backend|back-end|full.?stack|systems|architect|research|analytics|programmer|mobile|web|infrastructure|\bsre\b|database|network|platform|solutions|automation|blockchain|crypto|design|ux|ui|support/i;
+    const DISCIPLINES = {
+      ai: /machine learning|\bml\b|artificial intelligence|\bai\b|llm|generative|deep learning|nlp|computer vision|research scientist/i,
+      software: /engineer|developer|software|frontend|front-end|backend|back-end|full.?stack|programmer|mobile|web|platform/i,
+      data: /data|analytics|analyst|business intelligence|\bbi\b|database|sql|scientist/i,
+      cloud: /cloud|devops|\bsre\b|infrastructure|kubernetes|aws|azure|gcp|platform/i,
+      security: /security|cyber|infosec|soc|penetration|threat|privacy/i,
+      product: /product|design|ux|ui|user experience/i,
+      qa: /\bqa\b|quality assurance|test|testing|automation/i
+    };
+
+    let jobs = [];
+    let health = [];
+    let visible = 50;
+    const saved = new Set(JSON.parse(localStorage.getItem("orbit-saved") || "[]"));
+    const $ = id => document.getElementById(id);
+
+    function strip(html = "") {
+      const doc = new DOMParser().parseFromString(String(html), "text/html");
+      return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
+    }
+
+    function techJob(job) {
+      return TECH.test(`${job.title} ${job.category} ${job.description}`);
+    }
+
+    function canonical(job) {
+      return `${job.title}|${job.company}`.toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    async function loadSource(source) {
+      try {
+        const payloads = await Promise.all(source.urls.map(async url => {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        }));
+        const parsed = payloads.flatMap(source.parse).filter(x => x.title && x.company && x.url && x.date);
+        return { name: source.name, ok: true, jobs: parsed };
+      } catch (error) {
+        console.warn(source.name, error);
+        return { name: source.name, ok: false, jobs: [] };
+      }
+    }
+
+    async function loadJobs() {
+      $("refresh").classList.add("loading");
+      $("liveText").textContent = "Scanning live feeds";
+      $("grid").innerHTML = Array.from({length: 6}, () => '<div class="skeleton"></div>').join("");
+      $("resultTitle").textContent = "Scanning fresh job feeds…";
+      const results = await Promise.all(SOURCES.map(loadSource));
+      health = results.map(x => ({ name: x.name, ok: x.ok, count: x.jobs.length }));
+      const seen = new Set();
+      jobs = results.flatMap(x => x.jobs)
+        .filter(techJob)
+        .filter(job => {
+          const key = canonical(job);
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return !Number.isNaN(new Date(job.date).getTime());
+        })
+        .sort((a,b) => new Date(b.date) - new Date(a.date));
+      visible = 50;
+      $("refresh").classList.remove("loading");
+      $("liveText").textContent = `${jobs.length} tech roles indexed`;
+      $("radarCount").textContent = `${jobs.length} signals`;
+      renderHealth();
+      render();
+    }
+
+    function inWindow(job, mode) {
+      const date = new Date(job.date);
+      const now = new Date();
+      if (mode === "local") return date.toDateString() === now.toDateString();
+      if (mode === "fresh50") return now - date >= -3600000 && now - date <= 168 * 3600000;
+      return now - date >= -3600000 && now - date <= Number(mode) * 3600000;
+    }
+
+    function regionMatch(location, region) {
+      if (region === "all") return true;
+      const text = location.toLowerCase();
+      if (region === "worldwide") return /worldwide|anywhere|global|all locations/.test(text);
+      if (region === "americas") return /america|usa|united states|canada|mexico|brazil|latam|argentina|chile|colombia/.test(text);
+      if (region === "europe") return /europe|emea|uk|united kingdom|germany|france|spain|italy|netherlands|poland|portugal|sweden/.test(text);
+      return /asia|apac|india|australia|new zealand|japan|singapore|philippines|indonesia|malaysia/.test(text);
+    }
+
+    function filteredJobs() {
+      const query = $("search").value.trim().toLowerCase();
+      const discipline = $("discipline").value;
+      const windowMode = $("window").value;
+      const location = $("location").value;
+      return jobs.filter(job => {
+        const haystack = `${job.title} ${job.company} ${job.category} ${job.description}`.toLowerCase();
+        return (!query || haystack.includes(query))
+          && (discipline === "all" || DISCIPLINES[discipline].test(haystack))
+          && inWindow(job, windowMode)
+          && regionMatch(job.location, location);
+      });
+    }
+
+    function timeAgo(value) {
+      const minutes = Math.max(0, Math.floor((Date.now() - new Date(value)) / 60000));
+      if (minutes < 60) return `${Math.max(1, minutes)}m ago`;
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return `${hours}h ago`;
+      const days = Math.floor(hours / 24);
+      return `${days}d ago`;
+    }
+
+    function exactDate(value) {
+      return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
+    }
+
+    function salary(job) {
+      if (typeof job.min === "string") return job.min;
+      if (!job.min && !job.max) return "Salary not listed";
+      const compact = n => new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 0 }).format(n);
+      const range = job.min && job.max ? `${compact(job.min)}–${compact(job.max)}` : compact(job.min || job.max);
+      return `${job.currency || ""} ${range}${job.period ? ` / ${job.period}` : ""}`.trim();
+    }
+
+    function escapeHTML(text = "") {
+      return String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+    }
+
+    function card(job, index) {
+      const initial = escapeHTML((job.company || "?").charAt(0).toUpperCase());
+      const logo = job.logo
+        ? `<img src="${escapeHTML(job.logo)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${initial}'">`
+        : initial;
+      const savedClass = saved.has(job.id) ? " active" : "";
+      return `
+        <article class="job" style="--i:${index};--glow:${index % 3 === 0 ? "var(--violet)" : index % 3 === 1 ? "var(--cyan)" : "var(--lime)"}">
+          <div class="job-top">
+            <div class="company">
+              <div class="logo">${logo}</div>
+              <div><div class="company-name">${escapeHTML(job.company)}</div><div class="source">via ${escapeHTML(job.source)}</div></div>
+            </div>
+            <button class="save${savedClass}" data-save="${escapeHTML(job.id)}" type="button" aria-label="Save job">☆</button>
+          </div>
+          <h2>${escapeHTML(job.title)}</h2>
+          <div>
+            <div class="meta">
+              <span class="tag fresh" title="${escapeHTML(exactDate(job.date))}">${escapeHTML(timeAgo(job.date))}</span>
+              <span class="tag">${escapeHTML(job.location)}</span>
+              ${job.type ? `<span class="tag">${escapeHTML(job.type)}</span>` : ""}
+            </div>
+            <p class="excerpt">${escapeHTML(job.description || job.category || "Open the listing to view full role details.")}</p>
+          </div>
+          <div class="job-foot">
+            <span class="salary">${escapeHTML(salary(job))}</span>
+            <a class="apply" href="${escapeHTML(job.url)}" target="_blank" rel="noopener noreferrer">View &amp; apply ↗</a>
+          </div>
+        </article>`;
+    }
+
+    function renderHealth() {
+      $("sourceHealth").innerHTML = health.map(source =>
+        `<span class="source-chip ${source.ok ? "ok" : "fail"}">${escapeHTML(source.name)} · ${source.ok ? source.count : "offline"}</span>`
+      ).join("");
+    }
+
+    function render() {
+      const matches = filteredJobs();
+      const shown = matches.slice(0, visible);
+      const mode = $("window").value;
+      const modeLabel = mode === "fresh50" ? "fresh 50 · today first" : mode === "24" ? "strict global today" : mode === "local" ? "your calendar date" : mode === "72" ? "3 days" : "7 days";
+      const resultCount = mode === "fresh50" ? Math.min(matches.length, 50) : matches.length;
+      $("resultTitle").innerHTML = `<span>${resultCount}</span> remote tech jobs · ${modeLabel}`;
+
+      const notice = $("notice");
+      if (mode === "fresh50") {
+        const todayCount = matches.filter(job => inWindow(job, "24")).length;
+        const backfillCount = Math.max(0, Math.min(50, matches.length) - todayCount);
+        notice.textContent = backfillCount
+          ? `${todayCount} roles were posted in the last 24 hours. To provide 50 real opportunities, the remaining ${backfillCount} are the newest verified tech roles from the previous seven days. Every card shows its actual age.`
+          : `All ${Math.min(50, matches.length)} displayed roles were posted in the last 24 hours.`;
+        notice.classList.add("show");
+      } else if ((mode === "24" || mode === "local") && matches.length < 50) {
+        notice.textContent = `The live feeds currently contain ${matches.length} matching job${matches.length === 1 ? "" : "s"} for this exact time filter, not 50. The board will not backdate or invent listings. Choose “Last 3 days” to expand the verified results.`;
+        notice.classList.add("show");
+      } else {
+        notice.classList.remove("show");
+      }
+
+      $("grid").innerHTML = shown.length
+        ? shown.map(card).join("")
+        : '<div class="empty-state"><strong>No matching roles found.</strong><br>Try a broader field, location, or freshness window.</div>';
+      $("loadMore").classList.toggle("show", shown.length < matches.length);
+
+      document.querySelectorAll("[data-save]").forEach(button => button.addEventListener("click", () => {
+        const id = button.dataset.save;
+        saved.has(id) ? saved.delete(id) : saved.add(id);
+        localStorage.setItem("orbit-saved", JSON.stringify([...saved]));
+        button.classList.toggle("active", saved.has(id));
+      }));
+    }
+
+    ["search","discipline","window","location"].forEach(id => {
+      $(id).addEventListener(id === "search" ? "input" : "change", () => { visible = 50; render(); });
+    });
+    $("refresh").addEventListener("click", loadJobs);
+    $("loadMore").addEventListener("click", () => { visible += 50; render(); });
+    loadJobs();
+  </script>
+</body>
+</html>
